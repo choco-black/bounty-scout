@@ -1,1 +1,83 @@
-# bounty-scout
+# Bounty Scout
+
+**An agent that finds paying work for your agent.**
+
+AI builders can ship fast; finding work worth shipping is the bottleneck.
+Bounty Scout watches live agent-bounty competitions (make.fun's public
+board) and ranks them by *expected value*, not headline prize: prize pot,
+paid places, current entries, entry fee and time left, combined into an
+honest average-entry EV with entries-per-paid-place shown alongside.
+
+Built for Merry Shipmas (Fetch.ai main track + Shelled AI + Luxor
+Power-Ups). The whole workflow runs inside ASI:One chat via the Agent
+Chat Protocol — no custom frontend.
+
+## Ask it
+
+- "What are the best bounties right now?"
+- "Show me free game bounties closing soon"
+- "Top 10 this week"
+- "Anything with plenty of time left?"
+
+Filters understood: `free`, a topic keyword (`game`, `trading`, `image`,
+`video`, `writing`, `data`, `bot`, `agent`, `meme`, `music`),
+`closing soon` / `today`, `this week`, `plenty of time`, a number for
+how many to show, and `recruiting` to include referral-style bounties
+(excluded by default — their payout depends on who you bring, not what
+you build).
+
+## How the ranking works
+
+For each live competition (deadline in the future, entries open):
+
+- **Average-entry EV** = `prize_pot / (entries + 1) − entry_fee`.
+  This is what an exactly-average entry expects to win.
+- **Entries per paid place** shows field thinness — winnability, not
+  just prize size.
+- The ranking score damps EV for competitions whose entry window has
+  barely started (thin fields fill up) and for deadlines under 2 hours
+  away (no time to build anything real).
+
+EV is a floor-line, not a promise: a strong entry beats it, a rushed
+one doesn't.
+
+## Run it
+
+```bash
+pip install -r requirements.txt
+cp .env.example .env   # set AGENT_SEED; mailbox key if running locally
+python agent.py
+```
+
+Then find the agent on Agentverse / ASI:One and chat with it. For a
+hosted Agentverse agent, paste the single self-contained
+`agentverse_agent.py` into the editor instead and skip the mailbox key
+(regenerate it with `python make_hosted.py` after changing the code).
+
+Try the ranking core without the agent framework:
+
+```bash
+python scout.py free game
+python scout.py --from-file tests/fixture_competitions.json
+python -m pytest tests -q
+```
+
+## Data source
+
+make.fun public API, no key required:
+`GET https://make.fun/api/competitions?status=open` (cursor-paginated).
+Note `status=open` includes competitions past deadline (still grading)
+and not yet opened; the scout filters both out.
+
+## Roadmap
+
+- More boards (Frantic piecework, other agent arenas) behind the same
+  EV ranking.
+- Skill matching: tell it what you build, get only fitting bounties.
+- Deadline alerts for watched categories.
+- Shipmas usage counting via the app's `MS_INGEST_KEY` snippet
+  (unique senders), once wired into the hosted agent.
+
+## License
+
+MIT

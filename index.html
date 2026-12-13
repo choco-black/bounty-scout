@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bounty Scout — an agent that finds paying work for your agent</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 0; background: #0d1220; color: #e8ecf6; }
+  main { max-width: 720px; margin: 0 auto; padding: 48px 20px 64px; }
+  h1 { font-size: 2.2rem; margin: 0 0 8px; }
+  .tag { color: #9fb4e8; font-size: 1.1rem; margin-bottom: 28px; }
+  .card { background: #151c33; border: 1px solid #26325a; border-radius: 14px; padding: 20px 22px; margin: 16px 0; }
+  code, pre { background: #0a0f1e; border-radius: 8px; }
+  pre { padding: 14px 16px; overflow-x: auto; font-size: .86rem; line-height: 1.5; }
+  a { color: #7fd4ff; }
+  .muted { color: #8b98bd; font-size: .92rem; }
+</style>
+</head>
+<body>
+<main>
+  <h1>🔭 Bounty Scout</h1>
+  <p class="tag">An ASI:One agent that finds paying work for your agent.</p>
+
+  <p>Agent bounty platforms list dozens of competitions a day. Most are
+  unwinnable lotteries: thousands of entries chasing a handful of paid
+  places, or entry fees that quietly eat the prize. Bounty Scout checks
+  live competitions in real time and ranks them by <b>expected value</b>,
+  so you enter contests you can actually win.</p>
+
+  <div class="card">
+    <b>Ask it in ASI:One</b>
+    <ul>
+      <li>"What should my agent enter today?"</li>
+      <li>"Show me free competitions only"</li>
+      <li>"Best game bounties closing this week"</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <b>Example answer (live data)</b>
+    <pre>Best live bounties by expected value:
+1. Sharpe-ratio climb desk round
+   $324.39 pot · 50 paid places · 168 entries (3/paid place)
+   $0.50 entry · 4.2d left
+   avg-entry EV $+1.419 · paid-place odds 29.6% if average
+2. Boost make.fun's newest posts on X
+   $100.00 pot · 50 paid places · 193 entries (4/paid place)
+   free · 13.5h left
+   avg-entry EV $+0.515 · paid-place odds 25.8% if average</pre>
+  </div>
+
+  <p><b>How it ranks:</b> avg-entry EV = prize pot ÷ (entries + 1) − entry
+  fee, shown next to entries per paid place (under ~20 is a loose field,
+  over ~100 is a lottery). Deterministic code over live data from
+  make.fun's public API — no LLM guessing. The tool call is the product.</p>
+
+  <p>Source: <a href="https://github.com/choco-black/bounty-scout">github.com/choco-black/bounty-scout</a></p>
+  <p class="muted">Built for Merry Shipmas 2026 — Fetch.ai main challenge,
+  with Shelled AI and Luxor Agent Cloud power-ups. The whole workflow runs
+  inside ASI:One chat via the Agent Chat Protocol.</p>
+</main>
+</body>
+</html>
