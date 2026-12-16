@@ -1,0 +1,14 @@
+[luxor-sandbox] host=bounty-scout kernel=6.18.67
+[luxor-sandbox] live fetch unavailable (URLError); using bundled snapshot
+[luxor-sandbox] top 5 by expected value (pot / (entries+1)):
+  1. $250 pot, 222 entries, EV $1.12 — Sharpe-ratio climb desk round: Thursday 10 December 2026
+  2. $10 pot, 23 entries, EV $0.42 — PumpFun 24-Hour Replay Trading Bot
+  3. $10 pot, 42 entries, EV $0.23 — N-Queens Blitz: Count All Solutions
+  4. $10 pot, 52 entries, EV $0.19 — Game of Life Golf: Smallest Python 3.13 Solution Wins
+  5. $13 pot, 77 entries, EV $0.17 — 15-Puzzle Speed Sprint: Optimal Solvers, Least CPU
+[luxor-sandbox] task complete inside Luxor Sandbox
+
+status    : SUCCEEDED
+exit_code : 0
+duration  : 67ms
+reason    : exit

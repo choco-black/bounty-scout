@@ -101,3 +101,12 @@ and not yet opened; the scout filters both out.
 ## License
 
 MIT
+
+## Luxor Sandbox proof (Shipmas Power-Up)
+
+`luxor_demo.py` runs Bounty Scout's expected-value ranking as a real task
+inside a Luxor Sandbox VM (`luxor sandbox create` + `sandbox exec`).
+Verified run 2026-12-16: sandbox host `bounty-scout`, kernel 6.18.67,
+task SUCCEEDED — full output in `luxor_run_output.txt`. Free-credit
+sandboxes have restricted network, so the demo falls back to the bundled
+`luxor_snapshot.json`; with full network it fetches live make.fun data.
