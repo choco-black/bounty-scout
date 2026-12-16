@@ -110,3 +110,10 @@ Verified run 2026-12-16: sandbox host `bounty-scout`, kernel 6.18.67,
 task SUCCEEDED — full output in `luxor_run_output.txt`. Free-credit
 sandboxes have restricted network, so the demo falls back to the bundled
 `luxor_snapshot.json`; with full network it fetches live make.fun data.
+
+## Shelled-built companion dashboard (Shipmas Power-Up)
+
+`shelled-dashboard/` was built with Shelled AI (Omni) from a written spec:
+a single-page dashboard with composable filters/sort, seeded bounties,
+empty/loading states, closing-soon badges, and a scoring-formula detail
+panel. `PROMPT_WIZARD.md` is Shelled's own expanded spec from the run.
