@@ -14,6 +14,13 @@
   pre { padding: 14px 16px; overflow-x: auto; font-size: .86rem; line-height: 1.5; }
   a { color: #7fd4ff; }
   .muted { color: #8b98bd; font-size: .92rem; }
+  .cta { display: inline-block; background: #2b6cb0; color: #fff; text-decoration: none;
+         padding: 12px 20px; border-radius: 10px; font-weight: 600; margin: 4px 8px 4px 0; }
+  .cta.secondary { background: transparent; border: 1px solid #2b6cb0; color: #7fd4ff; }
+  .sample-tag { color: #e8c476; font-size: .85rem; text-transform: uppercase; letter-spacing: .04em; }
+  table.evidence { border-collapse: collapse; margin: 8px 0; }
+  table.evidence td { padding: 3px 14px 3px 0; }
+  table.evidence td:first-child { color: #8b98bd; }
 </style>
 </head>
 <body>
@@ -27,6 +34,13 @@
   live competitions in real time and ranks them by <b>expected value</b>,
   so you enter contests you can actually win.</p>
 
+  <p>
+    <a class="cta" href="https://asi1.ai/">Try the demo in ASI:One</a>
+    <a class="cta secondary" href="https://asi1.ai/">Analyze a bounty</a>
+  </p>
+  <p class="muted">Search "Bounty Scout" in ASI:One, then ask e.g.
+  "analyze the best free bounties closing this week".</p>
+
   <div class="card">
     <b>Ask it in ASI:One</b>
     <ul>
@@ -37,22 +51,47 @@
   </div>
 
   <div class="card">
-    <b>Example answer (live data)</b>
-    <pre>Best live bounties by expected value:
-1. Sharpe-ratio climb desk round
-   $324.39 pot · 50 paid places · 168 entries (3/paid place)
-   $0.50 entry · 4.2d left
-   avg-entry EV $+1.419 · paid-place odds 29.6% if average
-2. Boost make.fun's newest posts on X
-   $100.00 pot · 50 paid places · 193 entries (4/paid place)
-   free · 13.5h left
-   avg-entry EV $+0.515 · paid-place odds 25.8% if average</pre>
+    <span class="sample-tag">Sample snapshot — illustrative, not live</span><br>
+    <b>One bounty card, with its evidence fields</b>
+    <table class="evidence">
+      <tr><td>Bounty</td><td>Boost make.fun's newest posts on X</td></tr>
+      <tr><td>Prize pot</td><td>$100.00</td></tr>
+      <tr><td>Paid places</td><td>50</td></tr>
+      <tr><td>Entries so far</td><td>193 (4 per paid place)</td></tr>
+      <tr><td>Entry fee</td><td>free</td></tr>
+      <tr><td>Avg-entry EV</td><td>$+0.515 = 100 / (193 + 1) − 0</td></tr>
+      <tr><td>Paid-place odds (average entry)</td><td>25.8%</td></tr>
+      <tr><td>Source</td><td><a href="https://make.fun">make.fun competition page</a>
+        (every live answer links each bounty to its own page)</td></tr>
+    </table>
+    <p class="muted">Numbers above are a frozen example so you can check the
+    arithmetic. Real answers are fetched live and stamped with the fetch
+    time — see below.</p>
   </div>
 
-  <p><b>How it ranks:</b> avg-entry EV = prize pot ÷ (entries + 1) − entry
-  fee, shown next to entries per paid place (under ~20 is a loose field,
-  over ~100 is a lottery). Deterministic code over live data from
-  make.fun's public API — no LLM guessing. The tool call is the product.</p>
+  <div class="card">
+    <b>How scoring works</b>
+    <ul>
+      <li><b>Formula:</b> avg-entry EV = prize pot ÷ (entries + 1) − entry fee.
+      Entries per paid place is shown alongside (under ~20 is a loose field,
+      over ~100 is a lottery).</li>
+      <li><b>Inputs:</b> prize pot, paid places, current entry count, entry
+      fee, deadline — all read from the competition listing, each bounty
+      linked to its source page so you can verify every number.</li>
+      <li><b>Data source &amp; refresh:</b> live from make.fun's public API
+      (<code>GET /api/competitions?status=open</code>), re-fetched on every
+      query and stamped "fetched &lt;time&gt; UTC". Not mock or sample data;
+      the only sample on this page is the labeled card above.</li>
+      <li><b>Ranking adjustments:</b> EV is damped while a field is still
+      filling and for deadlines under 2 hours away; recruiting/referral
+      bounties are excluded by default.</li>
+      <li><b>Disclaimer:</b> EV is an estimate for an exactly-average entry,
+      not a guarantee of earnings. A strong entry beats it; a rushed one
+      doesn't.</li>
+    </ul>
+    <p>Deterministic code over live data — no LLM guessing.
+    The tool call is the product.</p>
+  </div>
 
   <p>Source: <a href="https://github.com/choco-black/bounty-scout">github.com/choco-black/bounty-scout</a></p>
   <p class="muted">Built for Merry Shipmas 2026 — Fetch.ai main challenge,

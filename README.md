@@ -41,6 +41,26 @@ For each live competition (deadline in the future, entries open):
 EV is a floor-line, not a promise: a strong entry beats it, a rushed
 one doesn't.
 
+## v2: trust & transparency
+
+Shipmas reviewers liked the value proposition but couldn't tell live
+data from mock data, or where the numbers came from. v2 makes every
+answer auditable:
+
+- Every bounty carries a `source:` link to its make.fun competition
+  page — the evidence for its pot, entries, paid places and fee.
+- Every result set is stamped `Data: live from make.fun public API,
+  fetched <time> UTC (last updated)`; data is re-fetched on each
+  query, never cached or sampled.
+- A scoring note ships with each answer: the EV formula, what
+  entries-per-paid-place means, and an explicit "estimates, not
+  guarantees" disclaimer — no implied guaranteed earnings.
+- The landing page gained a "How scoring works" section (formula,
+  inputs, live-data source + refresh cadence, disclaimer), explicit
+  CTAs ("Try the demo in ASI:One" / "Analyze a bounty"), and a sample
+  bounty card with evidence fields, clearly labeled as a frozen
+  sample snapshot rather than live data.
+
 ## Run it
 
 ```bash

@@ -34,7 +34,17 @@ import requests
 
 API_BASE = "https://make.fun/api/competitions"
 SITE = "https://make.fun"
-USER_AGENT = "BountyScout/0.1 (+https://make.fun)"
+USER_AGENT = "BountyScout/0.2 (+https://make.fun)"
+
+# Shown with every result set so readers can audit the numbers instead
+# of trusting them (v2, from Shipmas reviewer feedback).
+SCORING_NOTE = (
+    "How scoring works: avg-entry EV = prize pot / (entries + 1) - entry fee; "
+    "entries-per-paid-place shows how thin the field is. "
+    "Data is live from make.fun's public API, re-fetched on every query -- "
+    "not mock or sample data. EV is an estimate for an average entry, "
+    "not a guarantee of earnings."
+)
 
 
 @dataclass
@@ -50,6 +60,12 @@ class Bounty:
     skills: list[str]
     published_at: datetime | None
     deadline: datetime | None
+
+    @property
+    def source_url(self) -> str:
+        """Canonical make.fun competition page: the evidence link for
+        every number shown about this bounty."""
+        return self.url
 
     @property
     def entries_per_paid_place(self) -> float:
@@ -228,12 +244,20 @@ def _fmt_hours(hours: float | None) -> str:
     return f"{hours / 24:.1f}d left"
 
 
-def format_report(bounties: list[Bounty], now: datetime | None = None, heading: str | None = None) -> str:
+def format_report(
+    bounties: list[Bounty],
+    now: datetime | None = None,
+    heading: str | None = None,
+    fetched_at: datetime | None = None,
+) -> str:
     now = now or datetime.now(timezone.utc)
+    fetched_at = fetched_at or now
+    stamp = fetched_at.astimezone(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
     if not bounties:
         return (
             "No live bounties match that right now. Try dropping the filter, "
-            "or ask for the best free ones closing this week."
+            "or ask for the best free ones closing this week.\n"
+            f"Data: live from make.fun public API, fetched {stamp}."
         )
     lines = [heading or "Best live bounties by expected value right now:"]
     for i, b in enumerate(bounties, 1):
@@ -246,11 +270,13 @@ def format_report(bounties: list[Bounty], now: datetime | None = None, heading: 
             f"{b.entries:,} entries ({per_place}/paid place) · {fee} · "
             f"{_fmt_hours(b.hours_left(now))}\n"
             f"   avg-entry EV ${b.random_rank_ev:+.3f} · paid-place odds "
-            f"{b.paid_place_odds:.1%} if average · {b.url}"
+            f"{b.paid_place_odds:.1%} if average\n"
+            f"   source: {b.source_url}"
         )
+    lines.append(f"Data: live from make.fun public API, fetched {stamp} (last updated).")
+    lines.append(SCORING_NOTE)
     lines.append(
-        "EV assumes an average entry (pot / entries, minus fee). "
-        "A strong entry beats it; a rushed one doesn't. "
+        "A strong entry beats the average; a rushed one doesn't. "
         "Ask for 'free only', a topic like 'game', or 'closing soon' to narrow it."
     )
     return "\n".join(lines)
@@ -285,6 +311,7 @@ def parse_query(text: str) -> dict:
 def answer(text: str, bounties: list[Bounty] | None = None) -> str:
     """One chat turn: fetch (unless injected), rank, format."""
     opts = parse_query(text)
+    fetched_at = datetime.now(timezone.utc)
     data = bounties if bounties is not None else fetch_bounties()
     now = datetime.now(timezone.utc)
     picked = rank(data, now, **opts)
@@ -302,7 +329,7 @@ def answer(text: str, bounties: list[Bounty] | None = None) -> str:
     if opts["keyword"]:
         label.append(opts["keyword"])
     heading = "Best live " + (" ".join(label) + " " if label else "") + "bounties by expected value:"
-    return format_report(picked, now, heading=heading)
+    return format_report(picked, now, heading=heading, fetched_at=fetched_at)
 
 
 

@@ -56,6 +56,28 @@ def test_parse_query():
     assert opts["top"] == 10 and opts["max_hours_left"] == 24.0
 
 
+def test_report_carries_source_timestamp_and_scoring_note():
+    b = make()
+    assert b.source_url == "https://make.fun/bounty/x"
+    report = scout.format_report([b], NOW, fetched_at=NOW)
+    assert "source: https://make.fun/bounty/x" in report
+    assert "live from make.fun public API, fetched 2026-12-13 06:30 UTC" in report
+    assert "EV = prize pot / (entries + 1) - entry fee" in report
+    assert "not mock or sample data" in report
+    assert "not a guarantee of earnings" in report
+
+
+def test_empty_report_still_stamps_data():
+    report = scout.format_report([], NOW, fetched_at=NOW)
+    assert "fetched 2026-12-13 06:30 UTC" in report
+
+
+def test_answer_includes_transparency_footer():
+    report = scout.answer("best bounties", [make(deadline=NOW + timedelta(days=3650))])
+    assert "source: https://make.fun/bounty/x" in report
+    assert "Data: live from make.fun public API" in report
+
+
 def test_fixture_page_normalizes():
     page = json.loads((pathlib.Path(__file__).parent / "fixture_competitions.json").read_text())
     bounties = [scout.normalize(it) for it in page["items"]]
